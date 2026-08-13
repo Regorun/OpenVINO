@@ -1,0 +1,9 @@
+For ubuntu
+docker run --user $(id -u):$(id -g) --rm -v $(pwd)/models:/models:rw openvino/model_server:latest --pull --model_repository_path /models --source_model OpenVINO/Qwen3-8b-int4-ov --task text_generation --tool_parser hermes3
+docker run -d --user $(id -u):$(id -g) -p 8000:8000 -v $g(pwd)/models:/models openvino/model_server:latest --rest_port 8000 --model_name OpenVINO/Qwen3-8b-int4-ov --model_path /models/OpenVINO/Qwen3-8b-int4-ov
+
+For cmd:
+docker run --rm -v "%cd%\models:/models:rw" openvino/model_server:latest --pull --model_repository_path /models --source_model OpenVINO/Qwen3-8b-int4-ov --task text_generation --tool_parser hermes3
+docker run -d -p 8000:8000 -v "%cd%\models:/models" openvino/model_server:latest --rest_port 8000 --model_name OpenVINO/Qwen3-8b-int4-ov --model_path /models/OpenVINO/Qwen3-8b-int4-ov
+
+
